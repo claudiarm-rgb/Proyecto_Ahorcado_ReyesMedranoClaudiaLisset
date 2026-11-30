@@ -44,7 +44,46 @@ public class Archivo {
 			Palabras[j+1]=clave;
 		}
 	}
+	public void llenarArchivo(String[]espanol, String[]ingles) {
+		Ordenar(espanol); Ordenar(ingles);
+		
+		try(BufferedWriter bw=new BufferedWriter(new FileWriter(ruta))){
+			
+			for (int i = 0; i < espanol.length; i++) {
+	            bw.write(espanol[i]);
+	            bw.newLine();
+	        }
+			
+			bw.write("INGLES");
+			bw.newLine();
+			
+			for (int i = 0; i < ingles.length; i++) {
+	            bw.write(ingles[i]);
+	            bw.newLine();
+	        }
+			
+			System.out.println("Archivo guardado correctamente");
+			
+		}catch(IOException e) {
+			System.out.println("Error: "+ e.getMessage());
+		}
+	}
 	
+	public void borrarArchivo() {
+		
+		File f=new File(ruta);
+		
+		if(f.exists()) {
+			try(FileWriter fw=new FileWriter(ruta) ) {
+				System.out.println("Se limpio el archivo");
+			}catch(IOException e) {
+				System.out.println("¡ERROR! al intentar vaciar el archivo");
+			}
+			
+		}else {
+			System.out.println("El archivo no existe");
+		}
+	}
 	
 
 		
