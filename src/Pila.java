@@ -1,4 +1,54 @@
 
 public class Pila {
+	private String letrasUsadas;
+	private char letras[];
+	private int cima;
+	
+	public Pila(int tam) {
+		letras=new char[tam];
+		cima=-1;
+	}
+	
+	public void insertar(char dato) {
+		if(!verificarPilaLlena()) {
+			cima++;        
+			letras[cima]=dato;
+		}
+	}
+	
+	public boolean verificarPilaLlena() {
+		return cima==letras.length-1;
+	}
+	
+	
+	public void eliminar(char letra) {
+		if(!verificarPilaVacia()) {
+			
+			for(int i=0; i<=cima; i++) {
+				if(letras[i]==letra) {
+					letrasUsadas+=""+letras[i];
+					letras[i]=' ';
+				
+				
+				for(int j=i; j<cima; j++) {
+					letras[j]=letras[j+1];
+				}
+				cima--;
+				break;
+				}
+			}
+			
+		}else {
+			
+		
+		}
+		
+	}
+	
+	public boolean verificarPilaVacia(){
+		return cima==-1;
+	}
+	
+	
 
 }
