@@ -50,7 +50,7 @@ public class Archivo {
 		try(BufferedWriter bw=new BufferedWriter(new FileWriter(ruta))){
 			
 			for (int i = 0; i < espanol.length; i++) {
-	            bw.write(espanol[i]);
+	            bw.write(espanol[i]+",");
 	            bw.newLine();
 	        }
 			
@@ -58,7 +58,7 @@ public class Archivo {
 			bw.newLine();
 			
 			for (int i = 0; i < ingles.length; i++) {
-	            bw.write(ingles[i]);
+	            bw.write(ingles[i]+",");
 	            bw.newLine();
 	        }
 			
@@ -69,7 +69,7 @@ public class Archivo {
 		}
 	}
 	
-	public void borrarArchivo() {
+	public void vaciarArchivo() {
 		
 		File f=new File(ruta);
 		
