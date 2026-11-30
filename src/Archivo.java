@@ -3,14 +3,16 @@ import java.io.FileReader;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 
 public class Archivo {
-	
+	String ruta;
 	
 	public boolean verificarArchivo() {
 	
 		boolean vacio=true;
-		String ruta="src/Palabras.txt";
+		ruta="src/Palabras.txt";
 		File archivo=new File(ruta);
 		String linea;
 		
@@ -28,7 +30,7 @@ public class Archivo {
 		return vacio;
 	}
 	
-	public void llenarArchivoConPalabras(String[]Palabras, String ruta) {
+	public void Ordenar(String[]Palabras) {
 		
 		for(int i=1; i<Palabras.length; i++) {
 			String clave=Palabras[i];
@@ -41,20 +43,11 @@ public class Archivo {
 			}
 			Palabras[j+1]=clave;
 		}
-		
-		try(BufferedReader br=new BufferedReader(new FileReader(ruta))){
-			
-			
-			
-		}catch(FileNotFoundException e) {
-			
-		}catch(IOException e) {
-			
-		}
 	}
 	
-	public void borrarArchivo() {
+	
+
 		
 		
-	}
+	
 }
