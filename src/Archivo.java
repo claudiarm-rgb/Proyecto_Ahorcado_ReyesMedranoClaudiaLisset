@@ -51,15 +51,13 @@ public class Archivo {
 			
 			for (int i = 0; i < espanol.length; i++) {
 	            bw.write(espanol[i]+",");
-	            bw.newLine();
 	        }
 			
-			bw.write("INGLES");
-			bw.newLine();
+			bw.write("INGLES,");
+			
 			
 			for (int i = 0; i < ingles.length; i++) {
 	            bw.write(ingles[i]+",");
-	            bw.newLine();
 	        }
 			
 			System.out.println("Archivo guardado correctamente");
