@@ -66,6 +66,16 @@ public class JuegoAhorcado {
 	public void inicioAhorcado(String palabra) {
 		
 		
+		System.out.println();
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		
 	}

@@ -1,14 +1,26 @@
+import java.util.Arrays;
 
 public class Pila {
 	private String letrasUsadas;
 	private char letras[];
 	private int cima;
 	
+	
+	
 	public Pila(int tam) {
 		letras=new char[tam];
 		cima=-1;
 	}
 	
+	
+	public String getLetrasUsadas() {
+		return letrasUsadas;
+	}
+	public char[] getLetras() {
+		return letras;
+	}
+
+
 	public void insertar(char dato) {
 		if(!verificarPilaLlena()) {
 			cima++;        
@@ -21,12 +33,12 @@ public class Pila {
 	}
 	
 	
-	public void eliminar(char letra) {
+	public void eliminar(char letra) {                 ///Se llama en el main para pasar la letra
 		if(!verificarPilaVacia()) {
 			
 			for(int i=0; i<=cima; i++) {
 				if(letras[i]==letra) {
-					letrasUsadas+=""+letras[i];
+					letrasUsadas+=""+letras[i]+",";
 					letras[i]=' ';
 				
 				
@@ -49,6 +61,8 @@ public class Pila {
 		return cima==-1;
 	}
 	
-	
+	public void mostrarDatos() {                          ///este se llama en el juegoAhorcado
+		System.out.println(Arrays.toString(letras));
+	}
 
 }
