@@ -33,16 +33,16 @@ public class Pila {
 	}
 	
 	
-	public boolean eliminar(char letra) {   
-		boolean repetida=false;                                     ///Se llama en el main para pasar la letra
+	public void eliminar(char letra) {   
+		                                    
 		if(!verificarPilaVacia()) {
 			
 			for(int i=0; i<=cima; i++) {
 				if(letras[i]==letra) {
-					repetida=true;
+					
 					letrasUsadas+=""+letras[i]+",";
 					letras[i]=' ';
-				
+					
 				
 				for(int j=i; j<cima; j++) {
 					letras[j]=letras[j+1];
@@ -56,7 +56,6 @@ public class Pila {
 			
 		
 		}
-		return repetida;
 	}
 	
 	public boolean verificarPilaVacia(){
@@ -65,6 +64,7 @@ public class Pila {
 	
 	public void mostrarDatos() {                          ///este se llama en el juegoAhorcado
 		System.out.println(Arrays.toString(letras));
+		
 	}
 
 }

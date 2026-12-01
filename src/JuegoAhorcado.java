@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Random;
 import java.io.FileReader;
 import java.io.File;
@@ -59,25 +60,47 @@ public class JuegoAhorcado {
 			System.out.println("Ese idioma no se encuentra");
 		}
 		palabra=palabras[indicePalabra];
-		inicioAhorcado(palabra);
+		
 		return  (palabra);
 	}
 	
-	public void inicioAhorcado(String palabra) {
+	public void inicioAhorcado(String palabra, char letra) {
+		String abecedario="ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+		Oportunidades op=new Oportunidades();
+		Pila p=new Pila(abecedario.length());
 		
+		for(int i=0; i<abecedario.length(); i++) {
+			p.insertar(abecedario.charAt(i));
+		}
 		
-		System.out.println();
+		System.out.println("\n=========== JUEGO AHORCADO ===========\n");
+		System.out.println("Bienvenido--------!!");
 		
+		System.out.println("La palabra tiene ["+palabra.length()+"] letras");
+		System.out.println("Tienes ["+op.getIntentos()+"] intentos");
+		System.out.println("Letras disponibles: "+Arrays.toString(p.getLetras()));
+		System.out.println(obtenerPalabraAdivinada(palabra, p.getLetrasUsadas()));
 		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+		while(op.getIntentos()>0 && !seAdivinoLaPalabra(palabra, p.getLetrasUsadas())) {
+			
+			boolean acerto=false;
+			
+			for(int i=0; i<palabra.length(); i++) {
+				
+				if(letra==palabra.charAt(i)) {
+					acerto=true;
+					break;
+				}
+			}
+			
+			if(!acerto) {
+				op.descontarIntentos();
+			}
+			
+			p.eliminar(letra);
+			System.out.println(obtenerPalabraAdivinada(palabra, p.getLetrasUsadas()));
+			
+		}
 	}
 	
 	public boolean seAdivinoLaPalabra(String palabra, char[]letrasIngresadas) {
