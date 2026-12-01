@@ -78,7 +78,7 @@ public class PruebaJuegoAhorcado {
 				
 			break;
 			case "5":
-				
+				System.out.println("Saliendo ...");
 			break;
 			default: 
 				
