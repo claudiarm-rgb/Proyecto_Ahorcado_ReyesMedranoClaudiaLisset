@@ -13,7 +13,7 @@ public class JuegoAhorcado {
 	String ruta="src/Palabras.txt";
 	
 	public String[]cargarPalabras() {
-		String ruta="./archivos/palabras.txt";
+		
 		String linea;
 		String[]palabras=null;
 		try {
@@ -78,11 +78,12 @@ public class JuegoAhorcado {
 		System.out.println("Bienvenido--------!!");
 		
 		System.out.println("La palabra tiene ["+palabra.length()+"] letras");
-		System.out.println("Tienes ["+op.getIntentos()+"] intentos");
-		System.out.println("Letras disponibles: "+Arrays.toString(p.getLetras()));
-		System.out.println(obtenerPalabraAdivinada(palabra, p.getLetrasUsadas()));
 		
 		while(op.getIntentos()>0 && !seAdivinoLaPalabra(palabra, p.getLetrasUsadas().toCharArray())) {
+			
+			System.out.println("Tienes ["+op.getIntentos()+"] intentos");
+			System.out.println("Letras disponibles: "+Arrays.toString(p.getLetras()));
+			System.out.println(obtenerPalabraAdivinada(palabra, p.getLetrasUsadas()));
 			
 			boolean acerto=false;
 			char letra;
@@ -98,6 +99,14 @@ public class JuegoAhorcado {
 				}
 			}
 			
+			for(int i=0; i<p.getLetrasUsadas().length(); i++) {
+				if(letra==p.getLetrasUsadas().charAt(i)) {
+					System.out.println("Esa letra ya se ingreso");
+					acerto=true;
+					
+				}
+			}
+			
 			if(!acerto) {
 				op.descontarIntentos();
 			}
@@ -109,6 +118,14 @@ public class JuegoAhorcado {
 			System.out.println(obtenerPalabraAdivinada(palabra, p.getLetrasUsadas()));
 			
 		}
+		
+		System.out.println("\n"+"////////////////////////////////////////////////////////////////////");
+		if (seAdivinoLaPalabra(palabra, p.getLetrasUsadas().toCharArray())) {
+		    System.out.println("¡FELICIDADES, GANASTE! La palabra era: " + palabra);
+		} else {
+		    System.out.println("¡PERDISTE! Se acabaron tus intentos. La palabra era: " + palabra);
+		}
+		System.out.println("//////////////////////////////////////////////////////////////////////"+"\n");
 	}
 	
 	public boolean seAdivinoLaPalabra(String palabra, char[]letrasIngresadas) {

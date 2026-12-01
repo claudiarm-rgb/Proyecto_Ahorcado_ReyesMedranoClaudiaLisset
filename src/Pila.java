@@ -1,7 +1,7 @@
 import java.util.Arrays;
 
 public class Pila {
-	private String letrasUsadas;
+	private String letrasUsadas="";
 	private char letras[];
 	private int cima;
 	
@@ -40,21 +40,18 @@ public class Pila {
 			for(int i=0; i<=cima; i++) {
 				if(letras[i]==letra) {
 					
-					letrasUsadas+=""+letras[i]+",";
-					letras[i]=' ';
+					letrasUsadas+=""+letras[i];
+					letras[i]='_';
 					
 				
-				for(int j=i; j<cima; j++) {
+				/*for(int j=i; j<cima; j++) {
 					letras[j]=letras[j+1];
 				}
-				cima--;
+				*/cima--;
 				break;
 				}
 			}
 			
-		}else {
-			
-		
 		}
 	}
 	

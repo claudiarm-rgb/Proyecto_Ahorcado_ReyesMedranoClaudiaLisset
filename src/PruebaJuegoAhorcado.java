@@ -29,14 +29,24 @@ public class PruebaJuegoAhorcado {
 			
 			switch(opcion) {
 			case "1":
-				System.out.println(a.verificarArchivo());
+				if (a.verificarArchivo()) {
+			        System.out.println("El archivo está vacío o no existe.");
+			    } else {
+			        System.out.println("El archivo ya tiene palabras guardadas.");
+			    }
+			    
+				
 			break;
 			case "2":
+				if(!a.verificarArchivo()) {
+					System.out.println("el archivo ya tiene palabras cargadas");
+					break;
+				}
 				String[]espanol;
 				String[]ingles;
 				System.out.println("------ Idiomas ------");
-				System.out.println("1) Ingles");
-				System.out.println("2) Español");
+				System.out.println("* Ingles");
+				System.out.println("* Español");
 	
 					System.out.println("Cantidad de palabras en Ingles: ");
 					String num=sc.nextLine();
@@ -65,11 +75,20 @@ public class PruebaJuegoAhorcado {
 				
 			break;
 			case "3":
-				a.vaciarArchivo();
+				if(!a.verificarArchivo()) {
+					a.vaciarArchivo();
+					break;
+				}
+				System.out.println("no hay archivo para vaciar");
+				
 				
 			break;
 			case "4":
-				String palabra="";
+				if(a.verificarArchivo()) {
+					System.out.println("primero debes llenar el archivo con palabras");
+					break;
+				}
+				String palabra;
 				System.out.println("Elige un idioma: ");
 				String idioma=sc.nextLine();
 				if(idioma.equalsIgnoreCase("Ingles") || idioma.equalsIgnoreCase("Español")) {

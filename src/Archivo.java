@@ -18,8 +18,8 @@ public class Archivo {
 		
 		try(BufferedReader br=new BufferedReader(new FileReader(archivo))){
 			
-			if((linea=br.readLine())!=null) {
-				vacio=false;
+			if ((linea = br.readLine()) != null && linea.replace(" ", "").length() > 0) {
+			    vacio = false;
 			}
 			
 		}catch(FileNotFoundException e){
@@ -50,14 +50,14 @@ public class Archivo {
 		try(BufferedWriter bw=new BufferedWriter(new FileWriter(ruta))){
 			
 			for (int i = 0; i < espanol.length; i++) {
-	            bw.write(espanol[i]+",");
+	            bw.write(espanol[i].toUpperCase()+",");
 	        }
 			
 			bw.write("INGLES,");
 			
 			
 			for (int i = 0; i < ingles.length; i++) {
-	            bw.write(ingles[i]+",");
+	            bw.write(ingles[i].toUpperCase().replace(" ", "")+",");
 	        }
 			
 			System.out.println("Archivo guardado correctamente");
