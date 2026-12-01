@@ -50,14 +50,15 @@ public class PruebaJuegoAhorcado {
 						
 						System.out.println("\n--------------------- Palabras en Ingles ---------------------\n");
 						for(int i=0; i<ingles.length; i++) {
-						System.out.println("Palabra"+(i+1)+": ");
-						ingles[i]=sc.nextLine();
+							System.out.println("Palabra"+(i+1)+": ");
+							ingles[i]=sc.nextLine();
 						}
 						System.out.println("\n--------------------- Palabras en Español --------------------\n");
 						for(int i=0; i<espanol.length; i++) {
 							System.out.println("Palabra"+(i+1)+": ");
+							espanol[i]=sc.nextLine();
 						}
-						a.llenarArchivo(ingles, ingles);
+						a.llenarArchivo(espanol, ingles);
 					}catch(NumberFormatException e) {
 						System.out.println("Error: el numero no es valido");
 					}
@@ -68,13 +69,16 @@ public class PruebaJuegoAhorcado {
 				
 			break;
 			case "4":
+				String palabra="";
 				System.out.println("Elige un idioma: ");
 				String idioma=sc.nextLine();
 				if(idioma.equalsIgnoreCase("Ingles") || idioma.equalsIgnoreCase("Español")) {
-					ja.elegirPalabra(idioma);
+					palabra=ja.elegirPalabra(idioma);
 				}else {
 					System.out.println("Idioma no disponible");
 				}
+			
+				ja.inicioAhorcado(palabra, sc);
 				
 			break;
 			case "5":
@@ -86,7 +90,7 @@ public class PruebaJuegoAhorcado {
 			
 			}
 			
-		}while(opcion!="5");
+		}while(!opcion.equals("5"));
 		
 	}
 
