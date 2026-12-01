@@ -8,8 +8,8 @@ public class PruebaJuegoAhorcado {
 		Archivo a=new Archivo();
 		JuegoAhorcado ja=new JuegoAhorcado();
 		
-		System.out.println("============== Redlas del juego =============");
-		System.out.println("1. Solo se podrá intentar adivinar 10 veces");
+		System.out.println("============== Reglas del juego =============");
+		System.out.println("1. Solo se podrá intentar adivinar 8 veces");
 		System.out.println("2. Solo se puede ingresar una letra a la vez (A-Z)");
 		System.out.println("3. Pierdes la oportunidad si la letra no esta en la palabra");
 		System.out.println("4. El juego terminara cuando se adivine la palabra completa");
@@ -74,11 +74,10 @@ public class PruebaJuegoAhorcado {
 				String idioma=sc.nextLine();
 				if(idioma.equalsIgnoreCase("Ingles") || idioma.equalsIgnoreCase("Español")) {
 					palabra=ja.elegirPalabra(idioma);
+					ja.inicioAhorcado(palabra, sc);
 				}else {
 					System.out.println("Idioma no disponible");
 				}
-			
-				ja.inicioAhorcado(palabra, sc);
 				
 			break;
 			case "5":
