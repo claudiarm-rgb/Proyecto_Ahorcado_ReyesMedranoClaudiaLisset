@@ -33,11 +33,13 @@ public class Pila {
 	}
 	
 	
-	public void eliminar(char letra) {                 ///Se llama en el main para pasar la letra
+	public boolean eliminar(char letra) {   
+		boolean repetida=false;                                     ///Se llama en el main para pasar la letra
 		if(!verificarPilaVacia()) {
 			
 			for(int i=0; i<=cima; i++) {
 				if(letras[i]==letra) {
+					repetida=true;
 					letrasUsadas+=""+letras[i]+",";
 					letras[i]=' ';
 				
@@ -54,7 +56,7 @@ public class Pila {
 			
 		
 		}
-		
+		return repetida;
 	}
 	
 	public boolean verificarPilaVacia(){
