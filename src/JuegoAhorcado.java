@@ -90,6 +90,31 @@ public class JuegoAhorcado {
         return true;
 	}
 	
+	
+	public String obtenerPalabraAdivinada(String palabra, String letras) {
+		String[]espacios=new String[palabra.length()];
+		String palabraResult="";
+		
+		for(int i=0; i<espacios.length; i++) {
+			espacios[i]="__ ";
+		}
+		
+		for(int i=0; i<palabra.length(); i++) {
+			
+			for(int j=0; j<letras.length(); j++) {
+				if(palabra.charAt(i)==letras.charAt(j)) {
+					espacios[i]=palabra.charAt(i)+" ";
+					break;
+				}
+			}
+		}
+		
+		for(int i=0; i<espacios.length; i++) {
+			palabraResult+=espacios[i];
+		}
+		return palabraResult;
+	}
+	
 
 
 
