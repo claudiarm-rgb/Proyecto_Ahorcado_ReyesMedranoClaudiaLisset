@@ -59,7 +59,35 @@ public class JuegoAhorcado {
 			System.out.println("Ese idioma no se encuentra");
 		}
 		palabra=palabras[indicePalabra];
-		return palabra;
+		inicioAhorcado(palabra);
+		return  (palabra);
+	}
+	
+	public void inicioAhorcado(String palabra) {
+		
+		
+		
+		
+	}
+	
+	public boolean seAdivinoLaPalabra(String palabra, char[]letrasIngresadas) {
+		
+		for (int i = 0; i < palabra.length(); i++) {
+	        char letra = palabra.charAt(i);
+	        boolean letraEncontrada = false;
+
+	       
+	        for (int j = 0; j < letrasIngresadas.length; j++) {
+	            if (letra == letrasIngresadas[j]) {
+	                letraEncontrada = true;
+	                break; 
+	            }
+	        }  
+	        if (!letraEncontrada) {
+	            return false; 
+	        }
+	    }
+        return true;
 	}
 	
 
