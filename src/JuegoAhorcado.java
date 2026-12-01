@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Random;
+import java.util.Scanner;
 import java.io.FileReader;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -64,7 +65,7 @@ public class JuegoAhorcado {
 		return  (palabra);
 	}
 	
-	public void inicioAhorcado(String palabra, char letra) {
+	public void inicioAhorcado(String palabra, Scanner sc) {
 		String abecedario="ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
 		Oportunidades op=new Oportunidades();
 		Pila p=new Pila(abecedario.length());
@@ -81,9 +82,13 @@ public class JuegoAhorcado {
 		System.out.println("Letras disponibles: "+Arrays.toString(p.getLetras()));
 		System.out.println(obtenerPalabraAdivinada(palabra, p.getLetrasUsadas()));
 		
-		while(op.getIntentos()>0 && !seAdivinoLaPalabra(palabra, p.getLetrasUsadas())) {
+		while(op.getIntentos()>0 && !seAdivinoLaPalabra(palabra, p.getLetrasUsadas().toCharArray())) {
 			
 			boolean acerto=false;
+			char letra;
+			
+			System.out.println("Ingresa una letra: ");
+			letra=Character.toUpperCase(sc.next().charAt(0));
 			
 			for(int i=0; i<palabra.length(); i++) {
 				
@@ -98,6 +103,9 @@ public class JuegoAhorcado {
 			}
 			
 			p.eliminar(letra);
+			
+			
+			
 			System.out.println(obtenerPalabraAdivinada(palabra, p.getLetrasUsadas()));
 			
 		}
