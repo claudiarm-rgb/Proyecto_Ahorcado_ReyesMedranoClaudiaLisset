@@ -6,6 +6,7 @@ public class PruebaJuegoAhorcado {
 	
 		Scanner sc=new Scanner(System.in);
 		Archivo a=new Archivo();
+		JuegoAhorcado ja=new JuegoAhorcado();
 		
 		System.out.println("============== Redlas del juego =============");
 		System.out.println("1. Solo se podrá intentar adivinar 10 veces");
@@ -31,12 +32,49 @@ public class PruebaJuegoAhorcado {
 				System.out.println(a.verificarArchivo());
 			break;
 			case "2":
+				String[]espanol;
+				String[]ingles;
+				System.out.println("------ Idiomas ------");
+				System.out.println("1) Ingles");
+				System.out.println("2) Español");
+	
+					System.out.println("Cantidad de palabras en Ingles: ");
+					String num=sc.nextLine();
+					System.out.println("Cantidad de palabras en Español");
+					String num2=sc.nextLine();
+					try {
+						int cantidad=Integer.parseInt(num);
+						int cantidad2=Integer.parseInt(num2);
+						ingles=new String[cantidad];
+						espanol=new String[cantidad2];
+						
+						System.out.println("\n--------------------- Palabras en Ingles ---------------------\n");
+						for(int i=0; i<ingles.length; i++) {
+						System.out.println("Palabra"+(i+1)+": ");
+						ingles[i]=sc.nextLine();
+						}
+						System.out.println("\n--------------------- Palabras en Español --------------------\n");
+						for(int i=0; i<espanol.length; i++) {
+							System.out.println("Palabra"+(i+1)+": ");
+						}
+						a.llenarArchivo(ingles, ingles);
+					}catch(NumberFormatException e) {
+						System.out.println("Error: el numero no es valido");
+					}
 				
 			break;
 			case "3":
+				a.vaciarArchivo();
 				
 			break;
 			case "4":
+				System.out.println("Elige un idioma: ");
+				String idioma=sc.nextLine();
+				if(idioma.equalsIgnoreCase("Ingles") || idioma.equalsIgnoreCase("Español")) {
+					ja.elegirPalabra(idioma);
+				}else {
+					System.out.println("Idioma no disponible");
+				}
 				
 			break;
 			case "5":
