@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.util.Random;
 import java.io.FileReader;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -29,6 +30,36 @@ public class JuegoAhorcado {
 		
 		
 		return palabras;
+	}
+	
+	public String elegirPalabra(String idioma) {
+		Random r=new Random();
+		
+		String[]palabras=cargarPalabras();
+		String palabra;
+		int indiceIngles=0;
+		int indicePalabra=0;
+		
+		for(int i=0; i<palabras.length; i++) {
+			if(palabras[i].equalsIgnoreCase("INGLES")) {
+				indiceIngles=i;
+				break;
+			}
+		}
+		
+		if(idioma.equalsIgnoreCase("INGLES")) {
+			
+			indicePalabra=(indiceIngles+1)+r.nextInt(palabras.length-(indiceIngles+1));
+			
+		}else if(idioma.equalsIgnoreCase("ESPAÑOL")) {
+			
+			indicePalabra=r.nextInt(indiceIngles);
+			
+		}else {
+			System.out.println("Ese idioma no se encuentra");
+		}
+		palabra=palabras[indicePalabra];
+		return palabra;
 	}
 	
 
